@@ -1,0 +1,3543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover premium bedding by KANAV Luxe. Elegant sheets, duvet sets, comforters and refined bedroom essentials designed for modern UAE living.">
+  <meta name="theme-color" content="#f5f0e8">
+  <title>KANAV Luxe | Premium Luxury Bedding in UAE</title>
+
+  <style>
+    /* =========================================================
+       KANAV LUXE
+       Single-file luxury bedding storefront
+       Replace product images, names, prices and copy as needed.
+       No JavaScript required.
+       ========================================================= */
+
+    :root {
+      --ivory: #f7f4ee;
+      --cream: #efe9df;
+      --linen: #e5ddd0;
+      --champagne: #cbbda6;
+      --taupe: #9a8d7b;
+      --brown: #6f6254;
+      --charcoal: #242320;
+      --soft-charcoal: #45423d;
+      --white: #ffffff;
+      --border: rgba(36, 35, 32, 0.14);
+      --serif: "Bodoni 72", "Didot", "Bodoni MT", Georgia, serif;
+      --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --ease: cubic-bezier(.22, .61, .36, 1);
+      --ease-slow: cubic-bezier(.16, 1, .3, 1);
+      --container: 1380px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--ivory);
+    }
+
+    body {
+      background: var(--ivory);
+      color: var(--charcoal);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    body::selection {
+      background: var(--charcoal);
+      color: var(--ivory);
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      background: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: min(calc(100% - 80px), var(--container));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--brown);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 30px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .section-heading {
+      max-width: 760px;
+    }
+
+    .section-heading h2 {
+      margin-top: 18px;
+      font-family: var(--serif);
+      font-size: clamp(42px, 5vw, 76px);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: .98;
+    }
+
+    .section-heading p {
+      max-width: 590px;
+      margin-top: 24px;
+      color: var(--soft-charcoal);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .section-header-row {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+
+    .text-link {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 5px;
+      color: var(--charcoal);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .text-link::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 1px;
+      background: var(--charcoal);
+      transform: scaleX(.35);
+      transform-origin: left;
+      transition: transform .6s var(--ease);
+    }
+
+    .text-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 30px;
+      overflow: hidden;
+      border: 1px solid var(--charcoal);
+      color: var(--charcoal);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      transition: color .45s var(--ease), border-color .45s var(--ease);
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--charcoal);
+      transform: translateY(101%);
+      transition: transform .5s var(--ease);
+      z-index: -1;
+    }
+
+    .btn:hover {
+      color: var(--white);
+      border-color: var(--charcoal);
+    }
+
+    .btn:hover::before {
+      transform: translateY(0);
+    }
+
+    .btn-light {
+      border-color: rgba(255, 255, 255, .65);
+      color: var(--white);
+    }
+
+    .btn-light::before {
+      background: var(--white);
+    }
+
+    .btn-light:hover {
+      color: var(--charcoal);
+    }
+
+    /* =========================================================
+       LOADER
+       ========================================================= */
+
+    .site-loader {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: var(--ivory);
+      z-index: 9999;
+      pointer-events: none;
+      animation: loaderExit 1.1s 1.5s var(--ease) forwards;
+    }
+
+    .loader-inner {
+      text-align: center;
+      animation: loaderReveal 1s var(--ease);
+    }
+
+    .loader-mark {
+      font-family: var(--serif);
+      font-size: 40px;
+      letter-spacing: .08em;
+    }
+
+    .loader-line {
+      width: 100px;
+      height: 1px;
+      margin: 18px auto 0;
+      background: var(--champagne);
+      transform-origin: left;
+      animation: loaderLine 1.2s var(--ease) infinite alternate;
+    }
+
+    @keyframes loaderReveal {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes loaderLine {
+      from {
+        transform: scaleX(.15);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    @keyframes loaderExit {
+      to {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+
+    /* =========================================================
+       ANNOUNCEMENT
+       ========================================================= */
+
+    .announcement {
+      position: relative;
+      z-index: 50;
+      height: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--charcoal);
+      color: var(--ivory);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .21em;
+      text-transform: uppercase;
+    }
+
+    /* =========================================================
+       HEADER
+       ========================================================= */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 82px;
+      background: rgba(247, 244, 238, .94);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .header-inner {
+      position: relative;
+      width: min(calc(100% - 80px), 1500px);
+      height: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .brand {
+      justify-self: start;
+      font-family: var(--serif);
+      font-size: 25px;
+      font-weight: 400;
+      letter-spacing: .04em;
+      line-height: 1;
+    }
+
+    .brand span {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--sans);
+      font-size: 7px;
+      font-weight: 600;
+      letter-spacing: .42em;
+      text-align: center;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(18px, 2.1vw, 36px);
+    }
+
+    .main-nav a,
+    .utility-nav a {
+      position: relative;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .main-nav a::after,
+    .utility-nav a::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: -7px;
+      left: 0;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform .45s var(--ease);
+    }
+
+    .main-nav a:hover::after,
+    .utility-nav a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .utility-nav {
+      justify-self: end;
+      display: flex;
+      align-items: center;
+      gap: 19px;
+    }
+
+    .utility-nav .cart-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 17px;
+      height: 17px;
+      margin-left: 3px;
+      border: 1px solid var(--charcoal);
+      border-radius: 50%;
+      font-size: 7px;
+      letter-spacing: 0;
+    }
+
+    .mobile-menu-toggle {
+      display: none;
+    }
+
+    .mobile-menu {
+      display: none;
+    }
+
+    /* =========================================================
+       HERO
+       ========================================================= */
+
+    .hero {
+      position: relative;
+      min-height: calc(100svh - 117px);
+      display: flex;
+      align-items: end;
+      overflow: hidden;
+      color: var(--white);
+      background: #575046;
+    }
+
+    .hero-image {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(18, 17, 15, .55) 0%, rgba(18, 17, 15, .22) 52%, rgba(18, 17, 15, .12) 100%),
+        url("https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=2200&q=90") center / cover no-repeat;
+      transform: scale(1.06);
+      animation: heroImage 12s var(--ease-slow) forwards;
+    }
+
+    @keyframes heroImage {
+      from {
+        transform: scale(1.06);
+      }
+      to {
+        transform: scale(1);
+      }
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(12, 11, 9, .48), transparent 52%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: min(calc(100% - 80px), var(--container));
+      margin: 0 auto;
+      padding: 130px 0 90px;
+    }
+
+    .hero-copy {
+      max-width: 790px;
+      animation: heroText 1.2s .35s var(--ease) both;
+    }
+
+    @keyframes heroText {
+      from {
+        opacity: 0;
+        transform: translateY(35px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero .eyebrow {
+      color: rgba(255, 255, 255, .82);
+      animation: heroText 1s .2s var(--ease) both;
+    }
+
+    .hero h1 {
+      margin-top: 22px;
+      font-family: var(--serif);
+      font-size: clamp(65px, 9vw, 142px);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: .84;
+      max-width: 900px;
+    }
+
+    .hero-description {
+      max-width: 540px;
+      margin-top: 28px;
+      color: rgba(255, 255, 255, .88);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 35px;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      right: 0;
+      bottom: 80px;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      color: rgba(255, 255, 255, .7);
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+      animation: floatScroll 2.5s ease-in-out infinite;
+    }
+
+    .hero-scroll::after {
+      content: "";
+      width: 1px;
+      height: 54px;
+      background: rgba(255, 255, 255, .6);
+    }
+
+    @keyframes floatScroll {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(8px);
+      }
+    }
+
+    /* =========================================================
+       TRUST BAR
+       ========================================================= */
+
+    .trust-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .trust-item {
+      min-height: 105px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      border-right: 1px solid var(--border);
+      color: var(--soft-charcoal);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-align: center;
+    }
+
+    .trust-item:last-child {
+      border-right: 0;
+    }
+
+    .trust-number {
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 400;
+      color: var(--champagne);
+    }
+
+    /* =========================================================
+       COLLECTIONS
+       ========================================================= */
+
+    .collections-section {
+      padding: 150px 0;
+    }
+
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .collection-card {
+      position: relative;
+      min-height: 620px;
+      overflow: hidden;
+      color: var(--white);
+      background: var(--brown);
+    }
+
+    .collection-card.large {
+      min-height: 760px;
+    }
+
+    .collection-image {
+      position: absolute;
+      inset: 0;
+      background-position: center;
+      background-size: cover;
+      transition: transform 1.3s var(--ease-slow);
+    }
+
+    .collection-card:nth-child(1) .collection-image {
+      background-image: url("https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1500&q=85");
+    }
+
+    .collection-card:nth-child(2) .collection-image {
+      background-image: url("https://images.unsplash.com/photo-1617104678098-de229db51175?auto=format&fit=crop&w=1500&q=85");
+    }
+
+    .collection-card:nth-child(3) .collection-image {
+      background-image: url("https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1500&q=85");
+    }
+
+    .collection-card:nth-child(4) .collection-image {
+      background-image: url("https://images.unsplash.com/photo-1615874694520-474822394e73?auto=format&fit=crop&w=1500&q=85");
+    }
+
+    .collection-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(17, 16, 14, .62), rgba(17, 16, 14, .02) 70%);
+    }
+
+    .collection-card:hover .collection-image {
+      transform: scale(1.055);
+    }
+
+    .collection-content {
+      position: absolute;
+      right: 48px;
+      bottom: 45px;
+      left: 48px;
+      z-index: 2;
+    }
+
+    .collection-number {
+      display: block;
+      margin-bottom: 17px;
+      color: rgba(255, 255, 255, .65);
+      font-family: var(--serif);
+      font-size: 14px;
+    }
+
+    .collection-content h3 {
+      max-width: 600px;
+      font-family: var(--serif);
+      font-size: clamp(33px, 4vw, 56px);
+      font-weight: 400;
+      letter-spacing: -.035em;
+      line-height: .98;
+    }
+
+    .collection-content .text-link {
+      margin-top: 23px;
+      color: var(--white);
+    }
+
+    .collection-content .text-link::after {
+      background: var(--white);
+    }
+
+    /* =========================================================
+       PRODUCT SECTION
+       ========================================================= */
+
+    .products-section {
+      padding: 145px 0;
+      background: var(--cream);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .product-card {
+      position: relative;
+      min-width: 0;
+    }
+
+    .product-image-wrap {
+      position: relative;
+      overflow: hidden;
+      background: #ded6ca;
+    }
+
+    .product-image {
+      aspect-ratio: .79;
+      object-fit: cover;
+      transition: transform 1s var(--ease-slow);
+    }
+
+    .product-card:hover .product-image {
+      transform: scale(1.045);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      z-index: 2;
+      padding: 7px 10px;
+      background: var(--white);
+      color: var(--charcoal);
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .wishlist {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 3;
+      width: 35px;
+      height: 35px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, .7);
+      background: rgba(255, 255, 255, .78);
+      color: var(--charcoal);
+      font-size: 15px;
+      cursor: default;
+      transition: background .35s ease, transform .35s ease;
+    }
+
+    .wishlist:hover {
+      background: var(--white);
+      transform: scale(1.08);
+    }
+
+    .product-overlay {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      left: 14px;
+      z-index: 2;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity .45s var(--ease), transform .45s var(--ease);
+    }
+
+    .product-card:hover .product-overlay {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .product-overlay .btn {
+      width: 100%;
+      background: rgba(255, 255, 255, .94);
+    }
+
+    .product-info {
+      padding: 20px 3px 0;
+    }
+
+    .product-category {
+      color: var(--taupe);
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .product-name {
+      margin-top: 7px;
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .product-description {
+      min-height: 46px;
+      margin-top: 8px;
+      color: #716c64;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .product-price {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 11px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .product-price .original {
+      color: #9b958c;
+      font-weight: 400;
+      text-decoration: line-through;
+    }
+
+    .discount {
+      color: #87735c;
+      font-size: 9px;
+      letter-spacing: .08em;
+    }
+
+    .product-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 13px;
+    }
+
+    .rating {
+      color: var(--brown);
+      font-size: 10px;
+      letter-spacing: .12em;
+    }
+
+    .colour-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .colour-dot {
+      width: 12px;
+      height: 12px;
+      border: 1px solid rgba(36, 35, 32, .22);
+      border-radius: 50%;
+    }
+
+    .dot-ivory {
+      background: #f2eee5;
+    }
+
+    .dot-sand {
+      background: #c9b8a1;
+    }
+
+    .dot-stone {
+      background: #a69e91;
+    }
+
+    .dot-charcoal {
+      background: #3e3d39;
+    }
+
+    .dot-rose {
+      background: #c9afa4;
+    }
+
+    /* =========================================================
+       BRAND STORY
+       ========================================================= */
+
+    .story-section {
+      padding: 150px 0;
+      background: var(--ivory);
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      min-height: 760px;
+    }
+
+    .story-image {
+      min-height: 650px;
+      background: url("https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=1800&q=90") center / cover no-repeat;
+    }
+
+    .story-copy {
+      display: flex;
+      align-items: center;
+      padding: 80px clamp(45px, 7vw, 110px);
+      background: var(--cream);
+    }
+
+    .story-copy h2 {
+      margin-top: 20px;
+      font-family: var(--serif);
+      font-size: clamp(48px, 5vw, 78px);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: .95;
+    }
+
+    .story-copy p {
+      max-width: 490px;
+      margin-top: 27px;
+      color: var(--soft-charcoal);
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    .story-copy .btn {
+      margin-top: 34px;
+    }
+
+    /* =========================================================
+       HOTEL EXPERIENCE
+       ========================================================= */
+
+    .hotel-section {
+      position: relative;
+      min-height: 760px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      color: var(--white);
+      background: #5b554c;
+    }
+
+    .hotel-bg {
+      position: absolute;
+      inset: -4%;
+      background:
+        linear-gradient(90deg, rgba(21, 19, 17, .65), rgba(21, 19, 17, .2)),
+        url("https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2200&q=90") center / cover no-repeat;
+      animation: hotelDrift 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes hotelDrift {
+      from {
+        transform: scale(1.01);
+      }
+      to {
+        transform: scale(1.055);
+      }
+    }
+
+    .hotel-content {
+      position: relative;
+      z-index: 2;
+      width: min(calc(100% - 80px), var(--container));
+      margin: 0 auto;
+    }
+
+    .hotel-copy {
+      max-width: 780px;
+    }
+
+    .hotel-copy .eyebrow {
+      color: rgba(255, 255, 255, .72);
+    }
+
+    .hotel-copy h2 {
+      margin-top: 22px;
+      font-family: var(--serif);
+      font-size: clamp(50px, 7vw, 100px);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: .9;
+    }
+
+    .hotel-copy p {
+      max-width: 550px;
+      margin-top: 30px;
+      color: rgba(255, 255, 255, .83);
+      font-size: 15px;
+      line-height: 1.85;
+    }
+
+    .hotel-copy .btn {
+      margin-top: 35px;
+    }
+
+    /* =========================================================
+       SPECIALTY BEDDING
+       ========================================================= */
+
+    .specialty-section {
+      padding: 150px 0;
+      background: var(--white);
+    }
+
+    .specialty-layout {
+      display: grid;
+      grid-template-columns: .72fr 1.28fr;
+      gap: 90px;
+      align-items: start;
+    }
+
+    .specialty-intro {
+      position: sticky;
+      top: 145px;
+    }
+
+    .specialty-intro h2 {
+      margin-top: 20px;
+      font-family: var(--serif);
+      font-size: clamp(48px, 5vw, 75px);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: .94;
+    }
+
+    .specialty-intro p {
+      margin-top: 25px;
+      color: var(--soft-charcoal);
+      line-height: 1.85;
+    }
+
+    .specialty-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .specialty-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 70px 1fr 120px;
+      gap: 25px;
+      align-items: center;
+      min-height: 155px;
+      border-bottom: 1px solid var(--border);
+      transition: padding .5s var(--ease), background .5s var(--ease);
+    }
+
+    .specialty-item:hover {
+      padding: 0 25px;
+      background: var(--ivory);
+    }
+
+    .specialty-number {
+      color: var(--champagne);
+      font-family: var(--serif);
+      font-size: 23px;
+    }
+
+    .specialty-item h3 {
+      font-family: var(--serif);
+      font-size: 29px;
+      font-weight: 400;
+    }
+
+    .specialty-item p {
+      max-width: 550px;
+      margin-top: 5px;
+      color: #777169;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .bed-diagram {
+      position: relative;
+      width: 100px;
+      height: 68px;
+      margin-left: auto;
+      border: 1px solid #b9ad9b;
+    }
+
+    .bed-diagram::before {
+      content: "";
+      position: absolute;
+      top: -11px;
+      right: -1px;
+      left: -1px;
+      height: 12px;
+      border: 1px solid #b9ad9b;
+      border-bottom: 0;
+      background: #ded4c4;
+    }
+
+    .bed-diagram::after {
+      content: "";
+      position: absolute;
+      top: 9px;
+      left: 10px;
+      width: 25px;
+      height: 15px;
+      background: #eee9df;
+      border: 1px solid #c6b9a6;
+    }
+
+    .bed-diagram.split::after {
+      width: 38px;
+      box-shadow: 27px 0 0 -1px #eee9df;
+    }
+
+    .bed-diagram.boat {
+      border-radius: 0 0 30px 30px;
+    }
+
+    .bed-diagram.wrap {
+      border-bottom: 4px double #b9ad9b;
+    }
+
+    /* =========================================================
+       INSPIRATION
+       ========================================================= */
+
+    .inspiration-section {
+      padding: 150px 0;
+      background: var(--cream);
+    }
+
+    .inspiration-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr .8fr;
+      grid-template-rows: 390px 390px;
+      gap: 15px;
+    }
+
+    .inspiration-item {
+      position: relative;
+      overflow: hidden;
+      background: #b9ad9b;
+    }
+
+    .inspiration-item:nth-child(1) {
+      grid-row: 1 / 3;
+    }
+
+    .inspiration-item:nth-child(4) {
+      grid-column: 2 / 4;
+    }
+
+    .inspiration-item img {
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.1s var(--ease-slow);
+    }
+
+    .inspiration-item:hover img {
+      transform: scale(1.055);
+    }
+
+    .inspiration-caption {
+      position: absolute;
+      right: 22px;
+      bottom: 20px;
+      left: 22px;
+      z-index: 2;
+      color: var(--white);
+      font-family: var(--serif);
+      font-size: 24px;
+      text-shadow: 0 2px 20px rgba(0, 0, 0, .35);
+    }
+
+    .inspiration-item::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(0, 0, 0, .38), transparent 55%);
+    }
+
+    /* =========================================================
+       B2B
+       ========================================================= */
+
+    .business-section {
+      padding: 150px 0;
+      background: var(--charcoal);
+      color: var(--white);
+    }
+
+    .business-grid {
+      display: grid;
+      grid-template-columns: 1fr .78fr;
+      gap: 110px;
+      align-items: center;
+    }
+
+    .business-copy .eyebrow {
+      color: var(--champagne);
+    }
+
+    .business-copy h2 {
+      margin-top: 21px;
+      font-family: var(--serif);
+      font-size: clamp(50px, 6vw, 90px);
+      font-weight: 400;
+      letter-spacing: -.05em;
+      line-height: .92;
+    }
+
+    .business-copy > p {
+      max-width: 570px;
+      margin-top: 27px;
+      color: rgba(255, 255, 255, .7);
+      line-height: 1.85;
+    }
+
+    .business-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 31px;
+      max-width: 600px;
+    }
+
+    .business-tag {
+      padding: 9px 13px;
+      border: 1px solid rgba(255, 255, 255, .2);
+      color: rgba(255, 255, 255, .7);
+      font-size: 9px;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .business-copy .btn {
+      margin-top: 35px;
+    }
+
+    .enquiry-form {
+      padding: 45px;
+      background: #302f2b;
+      border: 1px solid rgba(255, 255, 255, .12);
+    }
+
+    .enquiry-form h3 {
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 400;
+    }
+
+    .form-note {
+      margin-top: 7px;
+      color: rgba(255, 255, 255, .48);
+      font-size: 11px;
+    }
+
+    .form-fields {
+      display: grid;
+      gap: 17px;
+      margin-top: 28px;
+    }
+
+    .form-field {
+      width: 100%;
+      padding: 15px 0;
+      border: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .2);
+      outline: 0;
+      background: transparent;
+      color: var(--white);
+      font-size: 12px;
+      transition: border-color .35s ease;
+    }
+
+    .form-field::placeholder {
+      color: rgba(255, 255, 255, .46);
+    }
+
+    .form-field:focus {
+      border-color: var(--champagne);
+    }
+
+    textarea.form-field {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .enquiry-form .btn {
+      width: 100%;
+      margin-top: 26px;
+    }
+
+    /* =========================================================
+       ABOUT + LEADERSHIP
+       ========================================================= */
+
+    .about-section {
+      padding: 150px 0;
+      background: var(--ivory);
+    }
+
+    .about-header {
+      max-width: 780px;
+      margin-bottom: 75px;
+    }
+
+    .about-header h2 {
+      margin-top: 20px;
+      font-family: var(--serif);
+      font-size: clamp(52px, 6vw, 92px);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: .92;
+    }
+
+    .about-header p {
+      max-width: 650px;
+      margin-top: 27px;
+      color: var(--soft-charcoal);
+      line-height: 1.85;
+    }
+
+    .leadership-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border);
+    }
+
+    .leader {
+      padding: 34px 25px 20px 0;
+      border-right: 1px solid var(--border);
+    }
+
+    .leader:not(:first-child) {
+      padding-left: 25px;
+    }
+
+    .leader:last-child {
+      border-right: 0;
+    }
+
+    .leader-number {
+      color: var(--champagne);
+      font-family: var(--serif);
+      font-size: 17px;
+    }
+
+    .leader-name {
+      margin-top: 50px;
+      font-family: var(--serif);
+      font-size: 27px;
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .leader-role {
+      margin-top: 9px;
+      color: var(--brown);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .leader-line {
+      width: 35px;
+      height: 1px;
+      margin-top: 27px;
+      background: var(--champagne);
+    }
+
+    /* =========================================================
+       JOURNAL
+       ========================================================= */
+
+    .journal-section {
+      padding: 150px 0;
+      background: var(--white);
+    }
+
+    .journal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 35px 24px;
+    }
+
+    .journal-card {
+      overflow: hidden;
+    }
+
+    .journal-image-wrap {
+      overflow: hidden;
+      aspect-ratio: 1.32;
+      background: #d5ccbe;
+    }
+
+    .journal-image-wrap img {
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1s var(--ease-slow);
+    }
+
+    .journal-card:hover img {
+      transform: scale(1.045);
+    }
+
+    .journal-content {
+      padding: 22px 3px 0;
+    }
+
+    .journal-date {
+      color: var(--taupe);
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .journal-title {
+      margin-top: 10px;
+      font-family: var(--serif);
+      font-size: 27px;
+      font-weight: 400;
+      line-height: 1.12;
+    }
+
+    .journal-link {
+      display: inline-block;
+      margin-top: 16px;
+      color: var(--brown);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    /* =========================================================
+       TESTIMONIALS
+       ========================================================= */
+
+    .testimonials-section {
+      padding: 145px 0;
+      background: var(--cream);
+      overflow: hidden;
+    }
+
+    .testimonial-track {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      margin-top: 70px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .testimonial {
+      min-height: 350px;
+      padding: 50px 45px;
+      border-right: 1px solid var(--border);
+      transition: background .5s ease;
+    }
+
+    .testimonial:last-child {
+      border-right: 0;
+    }
+
+    .testimonial:hover {
+      background: rgba(255, 255, 255, .38);
+    }
+
+    .quote-mark {
+      color: var(--champagne);
+      font-family: var(--serif);
+      font-size: 55px;
+      line-height: .5;
+    }
+
+    .testimonial p {
+      margin-top: 26px;
+      font-family: var(--serif);
+      font-size: 25px;
+      line-height: 1.35;
+    }
+
+    .testimonial small {
+      display: block;
+      margin-top: 27px;
+      color: var(--brown);
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    .placeholder-label {
+      display: inline-block;
+      margin-top: 9px;
+      color: var(--taupe);
+      font-size: 8px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    /* =========================================================
+       NEWSLETTER
+       ========================================================= */
+
+    .newsletter-section {
+      position: relative;
+      padding: 135px 0;
+      overflow: hidden;
+      background: var(--ivory);
+    }
+
+    .newsletter-section::before {
+      content: "KANAV";
+      position: absolute;
+      top: 30px;
+      right: -15px;
+      color: rgba(203, 189, 166, .12);
+      font-family: var(--serif);
+      font-size: clamp(120px, 20vw, 330px);
+      letter-spacing: -.08em;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .newsletter-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .newsletter-inner h2 {
+      margin-top: 20px;
+      font-family: var(--serif);
+      font-size: clamp(52px, 6vw, 88px);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: .92;
+    }
+
+    .newsletter-inner p {
+      max-width: 540px;
+      margin: 25px auto 0;
+      color: var(--soft-charcoal);
+      line-height: 1.8;
+    }
+
+    .newsletter-form {
+      max-width: 570px;
+      margin: 38px auto 0;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      border-bottom: 1px solid var(--charcoal);
+    }
+
+    .newsletter-input {
+      min-width: 0;
+      padding: 17px 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--charcoal);
+      font-size: 12px;
+    }
+
+    .newsletter-input::placeholder {
+      color: #8b8479;
+    }
+
+    .newsletter-form .btn {
+      min-height: 48px;
+      margin-bottom: 5px;
+    }
+
+    /* =========================================================
+       FOOTER
+       ========================================================= */
+
+    .site-footer {
+      padding: 85px 0 30px;
+      background: #242320;
+      color: var(--white);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1fr;
+      gap: 70px;
+      padding-bottom: 75px;
+    }
+
+    .footer-brand {
+      max-width: 330px;
+    }
+
+    .footer-brand .brand {
+      font-size: 31px;
+    }
+
+    .footer-brand p {
+      max-width: 240px;
+      margin-top: 22px;
+      color: rgba(255, 255, 255, .52);
+      font-family: var(--serif);
+      font-size: 20px;
+      line-height: 1.25;
+    }
+
+    .footer-heading {
+      margin-bottom: 21px;
+      color: rgba(255, 255, 255, .4);
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .footer-links {
+      display: grid;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      width: max-content;
+      color: rgba(255, 255, 255, .78);
+      font-size: 11px;
+      transition: color .3s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--white);
+    }
+
+    .footer-contact {
+      display: grid;
+      gap: 11px;
+      color: rgba(255, 255, 255, .72);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .footer-socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .social {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 72px;
+      min-height: 35px;
+      border: 1px solid rgba(255, 255, 255, .15);
+      color: rgba(255, 255, 255, .65);
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      transition: color .3s ease, border-color .3s ease;
+    }
+
+    .social:hover {
+      border-color: rgba(255, 255, 255, .6);
+      color: var(--white);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      padding-top: 25px;
+      border-top: 1px solid rgba(255, 255, 255, .12);
+      color: rgba(255, 255, 255, .35);
+      font-size: 9px;
+      letter-spacing: .05em;
+    }
+
+    /* =========================================================
+       CSS SCROLL REVEAL
+       Supported browsers reveal elements as they enter view.
+       Elements remain visible in browsers without support.
+       ========================================================= */
+
+    @supports (animation-timeline: view()) {
+      .reveal {
+        animation: revealUp linear both;
+        animation-timeline: view();
+        animation-range: entry 5% cover 25%;
+      }
+
+      @keyframes revealUp {
+        from {
+          opacity: .15;
+          transform: translateY(35px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    }
+
+    /* =========================================================
+       ACCESSIBILITY
+       ========================================================= */
+
+    :focus-visible {
+      outline: 1px solid var(--brown);
+      outline-offset: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* =========================================================
+       TABLET
+       ========================================================= */
+
+    @media (max-width: 1100px) {
+      .container,
+      .hero-content,
+      .hotel-content {
+        width: min(calc(100% - 50px), var(--container));
+      }
+
+      .header-inner {
+        width: calc(100% - 50px);
+      }
+
+      .main-nav {
+        gap: 15px;
+      }
+
+      .utility-nav a:nth-child(-n+2) {
+        display: none;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .product-card:nth-child(4) {
+        display: none;
+      }
+
+      .story-grid {
+        min-height: auto;
+      }
+
+      .specialty-layout {
+        gap: 50px;
+      }
+
+      .business-grid {
+        gap: 55px;
+      }
+
+      .footer-top {
+        grid-template-columns: 1.2fr 1fr 1fr;
+      }
+
+      .footer-top > div:last-child {
+        grid-column: 2 / 4;
+      }
+    }
+
+    /* =========================================================
+       MOBILE NAVIGATION
+       ========================================================= */
+
+    @media (max-width: 820px) {
+      .announcement {
+        height: 32px;
+        padding: 0 15px;
+        font-size: 8px;
+        letter-spacing: .13em;
+        text-align: center;
+      }
+
+      .site-header {
+        height: 72px;
+      }
+
+      .header-inner {
+        width: calc(100% - 36px);
+        grid-template-columns: auto 1fr auto;
+        gap: 15px;
+      }
+
+      .brand {
+        justify-self: center;
+        grid-column: 2;
+        font-size: 22px;
+      }
+
+      .brand span {
+        font-size: 6px;
+      }
+
+      .main-nav {
+        display: none;
+      }
+
+      .utility-nav {
+        grid-column: 3;
+        gap: 0;
+      }
+
+      .utility-nav a {
+        display: none;
+      }
+
+      .utility-nav a:last-child {
+        display: block;
+      }
+
+      .mobile-menu-toggle {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 28px;
+        height: 30px;
+        grid-column: 1;
+        cursor: pointer;
+      }
+
+      .mobile-menu-toggle span {
+        display: block;
+        width: 22px;
+        height: 1px;
+        background: var(--charcoal);
+        transition: transform .4s var(--ease), opacity .3s ease;
+      }
+
+      .mobile-menu {
+        position: absolute;
+        top: 72px;
+        right: 0;
+        left: 0;
+        display: block;
+        padding: 25px 20px 35px;
+        background: rgba(247, 244, 238, .98);
+        border-bottom: 1px solid var(--border);
+        transform: translateY(-120%);
+        visibility: hidden;
+        transition: transform .55s var(--ease), visibility .55s;
+      }
+
+      #mobile-menu:checked ~ .mobile-menu {
+        transform: translateY(0);
+        visibility: visible;
+      }
+
+      #mobile-menu:checked + .mobile-menu-toggle span:first-child {
+        transform: translateY(3px) rotate(45deg);
+      }
+
+      #mobile-menu:checked + .mobile-menu-toggle span:last-child {
+        transform: translateY(-3px) rotate(-45deg);
+      }
+
+      .mobile-menu nav {
+        display: grid;
+      }
+
+      .mobile-menu a {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: .18em;
+      }
+
+      .mobile-menu .mobile-utility {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        padding-top: 20px;
+      }
+
+      .mobile-utility a {
+        padding: 0;
+        border: 0;
+        color: var(--brown);
+        font-size: 8px;
+      }
+
+      .container,
+      .hero-content,
+      .hotel-content {
+        width: calc(100% - 36px);
+      }
+
+      .section-header-row {
+        display: block;
+        margin-bottom: 40px;
+      }
+
+      .section-header-row .text-link {
+        margin-top: 25px;
+      }
+
+      /* Hero */
+
+      .hero {
+        min-height: calc(100svh - 104px);
+      }
+
+      .hero-image {
+        background-position: 58% center;
+      }
+
+      .hero-content {
+        padding: 100px 0 60px;
+      }
+
+      .hero h1 {
+        max-width: 350px;
+        font-size: clamp(56px, 17vw, 88px);
+      }
+
+      .hero-description {
+        max-width: 390px;
+        font-size: 14px;
+      }
+
+      .hero-scroll {
+        display: none;
+      }
+
+      .hero-actions {
+        display: grid;
+        max-width: 300px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      /* Trust */
+
+      .trust-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .trust-item {
+        min-height: 85px;
+        padding: 10px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .trust-item:nth-child(2) {
+        border-right: 0;
+      }
+
+      .trust-item:nth-child(3),
+      .trust-item:nth-child(4) {
+        border-bottom: 0;
+      }
+
+      /* Collections */
+
+      .collections-section,
+      .products-section,
+      .story-section,
+      .specialty-section,
+      .inspiration-section,
+      .business-section,
+      .about-section,
+      .journal-section,
+      .testimonials-section {
+        padding: 90px 0;
+      }
+
+      .section-heading h2 {
+        font-size: clamp(44px, 13vw, 66px);
+      }
+
+      .collection-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .collection-card,
+      .collection-card.large {
+        min-height: 520px;
+      }
+
+      .collection-content {
+        right: 28px;
+        bottom: 30px;
+        left: 28px;
+      }
+
+      .collection-content h3 {
+        font-size: 40px;
+      }
+
+      /* Products */
+
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 35px 13px;
+      }
+
+      .product-card:nth-child(4) {
+        display: block;
+      }
+
+      .product-image {
+        aspect-ratio: .77;
+      }
+
+      .product-overlay {
+        display: none;
+      }
+
+      .product-info {
+        padding-top: 15px;
+      }
+
+      .product-name {
+        font-size: 20px;
+      }
+
+      .product-description {
+        min-height: auto;
+        font-size: 11px;
+      }
+
+      .product-meta {
+        display: block;
+      }
+
+      .colour-dots {
+        margin-top: 10px;
+      }
+
+      /* Story */
+
+      .story-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .story-image {
+        min-height: 480px;
+      }
+
+      .story-copy {
+        padding: 65px 30px;
+      }
+
+      /* Hotel */
+
+      .hotel-section {
+        min-height: 650px;
+      }
+
+      .hotel-copy h2 {
+        font-size: 58px;
+      }
+
+      /* Specialty */
+
+      .specialty-layout {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+
+      .specialty-intro {
+        position: static;
+      }
+
+      .specialty-item {
+        grid-template-columns: 40px 1fr;
+        gap: 13px;
+        padding: 25px 0;
+      }
+
+      .specialty-item:hover {
+        padding: 25px 12px;
+      }
+
+      .bed-diagram {
+        display: none;
+      }
+
+      .specialty-item h3 {
+        font-size: 23px;
+      }
+
+      /* Inspiration */
+
+      .inspiration-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 300px 220px 220px;
+      }
+
+      .inspiration-item:nth-child(1) {
+        grid-row: 1 / 3;
+      }
+
+      .inspiration-item:nth-child(4) {
+        grid-column: 1 / 3;
+      }
+
+      /* Business */
+
+      .business-grid {
+        grid-template-columns: 1fr;
+        gap: 60px;
+      }
+
+      .enquiry-form {
+        padding: 30px 24px;
+      }
+
+      /* Leadership */
+
+      .leadership-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .leader {
+        min-height: 220px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .leader:nth-child(2) {
+        border-right: 0;
+      }
+
+      .leader:nth-child(3),
+      .leader:nth-child(4) {
+        border-bottom: 0;
+      }
+
+      .leader:nth-child(3) {
+        padding-left: 0;
+      }
+
+      .leader-name {
+        margin-top: 35px;
+        font-size: 23px;
+      }
+
+      /* Journal */
+
+      .journal-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .journal-card:last-child {
+        display: none;
+      }
+
+      /* Testimonials */
+
+      .testimonial-track {
+        grid-template-columns: 1fr;
+      }
+
+      .testimonial {
+        min-height: auto;
+        padding: 40px 25px;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .testimonial:last-child {
+        border-bottom: 0;
+      }
+
+      /* Newsletter */
+
+      .newsletter-section {
+        padding: 100px 0;
+      }
+
+      .newsletter-form {
+        grid-template-columns: 1fr;
+        border-bottom: 0;
+      }
+
+      .newsletter-input {
+        border-bottom: 1px solid var(--charcoal);
+      }
+
+      .newsletter-form .btn {
+        width: 100%;
+        margin-top: 12px;
+      }
+
+      /* Footer */
+
+      .site-footer {
+        padding-top: 65px;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 50px 25px;
+        padding-bottom: 55px;
+      }
+
+      .footer-top > div:first-child {
+        grid-column: 1 / 3;
+      }
+
+      .footer-top > div:last-child {
+        grid-column: 1 / 3;
+      }
+
+      .footer-bottom {
+        display: block;
+      }
+
+      .footer-bottom span {
+        display: block;
+      }
+
+      .footer-bottom span + span {
+        margin-top: 8px;
+      }
+    }
+
+    /* =========================================================
+       SMALL MOBILE
+       ========================================================= */
+
+    @media (max-width: 480px) {
+      .container,
+      .hero-content,
+      .hotel-content {
+        width: calc(100% - 28px);
+      }
+
+      .header-inner {
+        width: calc(100% - 28px);
+      }
+
+      .hero h1 {
+        font-size: 57px;
+      }
+
+      .hero-content {
+        padding-bottom: 48px;
+      }
+
+      .hero-description {
+        font-size: 13px;
+      }
+
+      .trust-item {
+        min-height: 75px;
+        font-size: 7px;
+        letter-spacing: .11em;
+      }
+
+      .trust-number {
+        display: none;
+      }
+
+      .collection-card,
+      .collection-card.large {
+        min-height: 460px;
+      }
+
+      .collection-content h3 {
+        font-size: 35px;
+      }
+
+      .product-grid {
+        gap: 30px 10px;
+      }
+
+      .product-category {
+        font-size: 7px;
+      }
+
+      .product-name {
+        font-size: 18px;
+      }
+
+      .product-price {
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+
+      .product-description {
+        line-height: 1.45;
+      }
+
+      .story-image {
+        min-height: 380px;
+      }
+
+      .story-copy {
+        padding: 55px 24px;
+      }
+
+      .hotel-section {
+        min-height: 590px;
+      }
+
+      .hotel-copy h2 {
+        font-size: 51px;
+      }
+
+      .specialty-intro h2 {
+        font-size: 48px;
+      }
+
+      .inspiration-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: 350px 240px 240px 280px;
+      }
+
+      .inspiration-item:nth-child(1) {
+        grid-row: auto;
+      }
+
+      .inspiration-item:nth-child(4) {
+        grid-column: auto;
+      }
+
+      .journal-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .journal-card:last-child {
+        display: block;
+      }
+
+      .about-header h2 {
+        font-size: 52px;
+      }
+
+      .leadership-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .leader,
+      .leader:not(:first-child) {
+        min-height: auto;
+        padding: 28px 0 !important;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .leader:last-child {
+        border-bottom: 0;
+      }
+
+      .leader-name {
+        margin-top: 25px;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-top > div:first-child,
+      .footer-top > div:last-child {
+        grid-column: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =======================================================
+       PAGE LOADER
+       ======================================================= -->
+  <div class="site-loader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-mark">KANAV</div>
+      <div class="loader-line"></div>
+    </div>
+  </div>
+
+  <!-- =======================================================
+       ANNOUNCEMENT
+       ======================================================= -->
+  <div class="announcement">
+    Complimentary UAE delivery on selected orders
+  </div>
+
+  <!-- =======================================================
+       HEADER
+       ======================================================= -->
+  <header class="site-header">
+    <div class="header-inner">
+
+      <input type="checkbox" id="mobile-menu" hidden>
+
+      <label class="mobile-menu-toggle" for="mobile-menu" aria-label="Open navigation menu">
+        <span></span>
+        <span></span>
+      </label>
+
+      <a href="#home" class="brand" aria-label="KANAV Luxe home">
+        KANAV Luxe
+        <span>BEDDING &amp; HOME COMFORT</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#collections">Collections</a>
+        <a href="#about">About</a>
+        <a href="#journal">Journal</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <nav class="utility-nav" aria-label="Utility navigation">
+        <a href="#shop">Search</a>
+        <a href="#about">Account</a>
+        <a href="#shop">Wishlist</a>
+        <a href="#shop">Cart <span class="cart-count">0</span></a>
+      </nav>
+
+      <div class="mobile-menu">
+        <nav aria-label="Mobile navigation">
+          <a href="#home">Home</a>
+          <a href="#shop">Shop</a>
+          <a href="#collections">Collections</a>
+          <a href="#about">About</a>
+          <a href="#journal">Journal</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="mobile-utility">
+          <a href="#shop">Search</a>
+          <a href="#about">Account</a>
+          <a href="#shop">Wishlist</a>
+          <a href="#shop">Cart</a>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =====================================================
+         HERO
+         ===================================================== -->
+    <section class="hero" id="home">
+      <div class="hero-image"></div>
+
+      <div class="hero-content">
+        <div class="hero-copy">
+          <span class="eyebrow">KANAV LUXE / DUBAI</span>
+
+          <h1>Luxury You Can Feel.</h1>
+
+          <p class="hero-description">
+            Elevate your everyday sleep with refined bedding designed for comfort,
+            elegance, and effortless living.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#shop" class="btn btn-light">Shop the Collection</a>
+            <a href="#about" class="btn btn-light">Explore KANAV Luxe</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-scroll">
+        Discover
+      </div>
+    </section>
+
+    <!-- =====================================================
+         TRUST BAR
+         ===================================================== -->
+    <section class="trust-bar" aria-label="KANAV Luxe benefits">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <span class="trust-number">01</span>
+          <span>Premium Quality</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-number">02</span>
+          <span>Thoughtfully Crafted</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-number">03</span>
+          <span>Designed for Comfort</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-number">04</span>
+          <span>UAE Delivery</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         COLLECTIONS
+         ===================================================== -->
+    <section class="collections-section" id="collections">
+      <div class="container">
+
+        <div class="section-header-row reveal">
+          <div class="section-heading">
+            <span class="eyebrow">THE WORLD OF KANAV</span>
+            <h2>Made for Beautiful Sleep</h2>
+            <p>
+              Discover refined bedding essentials designed to transform your
+              bedroom into a space of comfort and calm.
+            </p>
+          </div>
+
+          <a href="#shop" class="text-link">View All Collections</a>
+        </div>
+
+        <div class="collection-grid">
+
+          <a href="#shop" class="collection-card large reveal">
+            <div class="collection-image"></div>
+            <div class="collection-content">
+              <span class="collection-number">01 / 04</span>
+              <h3>The Signature Collection</h3>
+              <span class="text-link">Discover Collection</span>
+            </div>
+          </a>
+
+          <a href="#shop" class="collection-card reveal">
+            <div class="collection-image"></div>
+            <div class="collection-content">
+              <span class="collection-number">02 / 04</span>
+              <h3>The Hotel Collection</h3>
+              <span class="text-link">Discover Collection</span>
+            </div>
+          </a>
+
+          <a href="#shop" class="collection-card reveal">
+            <div class="collection-image"></div>
+            <div class="collection-content">
+              <span class="collection-number">03 / 04</span>
+              <h3>The Comfort Collection</h3>
+              <span class="text-link">Discover Collection</span>
+            </div>
+          </a>
+
+          <a href="#shop" class="collection-card large reveal">
+            <div class="collection-image"></div>
+            <div class="collection-content">
+              <span class="collection-number">04 / 04</span>
+              <h3>The Essential Collection</h3>
+              <span class="text-link">Discover Collection</span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SHOP / BESTSELLERS
+         Product data is intentionally easy to replace.
+         ===================================================== -->
+    <section class="products-section" id="shop">
+      <div class="container">
+
+        <div class="section-header-row reveal">
+          <div class="section-heading">
+            <span class="eyebrow">CURATED FOR YOU</span>
+            <h2>Customer Favourites</h2>
+            <p>
+              Everyday essentials elevated with refined textures, timeless
+              tones, and the comfort of a beautifully made bed.
+            </p>
+          </div>
+
+          <a href="#specialty" class="text-link">Explore Specialty Bedding</a>
+        </div>
+
+        <div class="product-grid">
+
+          <!-- PRODUCT 01 -->
+          <article class="product-card reveal">
+            <div class="product-image-wrap">
+              <span class="product-badge">Bestseller</span>
+              <button class="wishlist" aria-label="Add to wishlist">♡</button>
+              <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=1000&q=85"
+                alt="Ivory luxury cotton sheet set arranged on an elegant bed"
+              >
+              <div class="product-overlay">
+                <a href="#contact" class="btn">View Product</a>
+              </div>
+            </div>
+            <div class="product-info">
+              <span class="product-category">Sheet Sets</span>
+              <h3 class="product-name">The Signature Sheet Set</h3>
+              <p class="product-description">
+                Smooth, breathable bedding in a timeless ivory finish.
+              </p>
+              <div class="product-price">
+                <span>AED 449</span>
+                <span class="original">AED 549</span>
+                <span class="discount">18% OFF</span>
+              </div>
+              <div class="product-meta">
+                <span class="rating">★★★★★</span>
+                <div class="colour-dots">
+                  <span class="colour-dot dot-ivory"></span>
+                  <span class="colour-dot dot-sand"></span>
+                  <span class="colour-dot dot-stone"></span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PRODUCT 02 -->
+          <article class="product-card reveal">
+            <div class="product-image-wrap">
+              <span class="product-badge">New</span>
+              <button class="wishlist" aria-label="Add to wishlist">♡</button>
+              <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1616627561950-9f746e330187?auto=format&fit=crop&w=1000&q=85"
+                alt="Champagne duvet set styled in a luxury bedroom"
+              >
+              <div class="product-overlay">
+                <a href="#contact" class="btn">View Product</a>
+              </div>
+            </div>
+            <div class="product-info">
+              <span class="product-category">Duvet Sets</span>
+              <h3 class="product-name">Champagne Duvet Set</h3>
+              <p class="product-description">
+                Soft layers and understated warmth for elegant bedrooms.
+              </p>
+              <div class="product-price">
+                <span>AED 599</span>
+                <span class="original">AED 699</span>
+                <span class="discount">14% OFF</span>
+              </div>
+              <div class="product-meta">
+                <span class="rating">★★★★★</span>
+                <div class="colour-dots">
+                  <span class="colour-dot dot-sand"></span>
+                  <span class="colour-dot dot-ivory"></span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PRODUCT 03 -->
+          <article class="product-card reveal">
+            <div class="product-image-wrap">
+              <button class="wishlist" aria-label="Add to wishlist">♡</button>
+              <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1600369671236-e74521d4b8b8?auto=format&fit=crop&w=1000&q=85"
+                alt="Plush neutral comforter on a sophisticated bedroom"
+              >
+              <div class="product-overlay">
+                <a href="#contact" class="btn">View Product</a>
+              </div>
+            </div>
+            <div class="product-info">
+              <span class="product-category">Comforters</span>
+              <h3 class="product-name">Cloud Comforter</h3>
+              <p class="product-description">
+                Plush comfort with an elegant low-profile finish.
+              </p>
+              <div class="product-price">
+                <span>AED 529</span>
+                <span class="original">AED 629</span>
+                <span class="discount">16% OFF</span>
+              </div>
+              <div class="product-meta">
+                <span class="rating">★★★★★</span>
+                <div class="colour-dots">
+                  <span class="colour-dot dot-ivory"></span>
+                  <span class="colour-dot dot-stone"></span>
+                  <span class="colour-dot dot-charcoal"></span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PRODUCT 04 -->
+          <article class="product-card reveal">
+            <div class="product-image-wrap">
+              <button class="wishlist" aria-label="Add to wishlist">♡</button>
+              <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1000&q=85"
+                alt="Neutral decorative pillow shams arranged on a luxury bed"
+              >
+              <div class="product-overlay">
+                <a href="#contact" class="btn">View Product</a>
+              </div>
+            </div>
+            <div class="product-info">
+              <span class="product-category">Pillow Shams</span>
+              <h3 class="product-name">Luxe Pillow Shams</h3>
+              <p class="product-description">
+                Refined finishing layers for a beautifully dressed bed.
+              </p>
+              <div class="product-price">
+                <span>AED 179</span>
+                <span class="original">AED 219</span>
+                <span class="discount">18% OFF</span>
+              </div>
+              <div class="product-meta">
+                <span class="rating">★★★★★</span>
+                <div class="colour-dots">
+                  <span class="colour-dot dot-ivory"></span>
+                  <span class="colour-dot dot-sand"></span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PRODUCT 05 -->
+          <article class="product-card reveal">
+            <div class="product-image-wrap">
+              <span class="product-badge">Essential</span>
+              <button class="wishlist" aria-label="Add to wishlist">♡</button>
+              <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=1000&q=85"
+                alt="Soft neutral pillow covers in an elegant bedroom"
+              >
+              <div class="product-overlay">
+                <a href="#contact" class="btn">View Product</a>
+              </div>
+            </div>
+            <div class="product-info">
+              <span class="product-category">Pillow Covers</span>
+              <h3 class="product-name">Everyday Pillow Covers</h3>
+              <p class="product-description">
+                Sophisticated everyday layers designed for easy living.
+              </p>
+              <div class="product-price">
+                <span>AED 119</span>
+                <span class="original">AED 149</span>
+                <span class="discount">20% OFF</span>
+              </div>
+              <div class="product-meta">
+                <span class="rating">★★★★★</span>
+                <div class="colour-dots">
+                  <span class="colour-dot dot-ivory"></span>
+                  <span class="colour-dot dot-sand"></span>
+                  <span class="colour-dot dot-rose"></span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PRODUCT 06 -->
+          <article class="product-card reveal">
+            <div class="product-image-wrap">
+              <button class="wishlist" aria-label="Add to wishlist">♡</button>
+              <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1594741158704-5a7c91e4a5c0?auto=format&fit=crop&w=1000&q=85"
+                alt="Elegant neutral bed with tailored bedskirt"
+              >
+              <div class="product-overlay">
+                <a href="#contact" class="btn">View Product</a>
+              </div>
+            </div>
+            <div class="product-info">
+              <span class="product-category">Bedskirts</span>
+              <h3 class="product-name">Tailored Bedskirt</h3>
+              <p class="product-description">
+                A clean, architectural finish for beautifully proportioned beds.
+              </p>
+              <div class="product-price">
+                <span>AED 249</span>
+                <span class="original">AED 299</span>
+                <span class="discount">17% OFF</span>
+              </div>
+              <div class="product-meta">
+                <span class="rating">★★★★★</span>
+                <div class="colour-dots">
+                  <span class="colour-dot dot-ivory"></span>
+                  <span class="colour-dot dot-sand"></span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PRODUCT 07 -->
+          <article class="product-card reveal">
+            <div class="product-image-wrap">
+              <span class="product-badge">Specialty</span>
+              <button class="wishlist" aria-label="Add to wishlist">♡</button>
+              <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1617325710236-4a36d5cbb6f0?auto=format&fit=crop&w=1000&q=85"
+                alt="Luxury specialty bedding arranged on a modern bed"
+              >
+              <div class="product-overlay">
+                <a href="#contact" class="btn">View Product</a>
+              </div>
+            </div>
+            <div class="product-info">
+              <span class="product-category">Split Sheet Sets</span>
+              <h3 class="product-name">Split Luxe Sheet Set</h3>
+              <p class="product-description">
+                A considered fit for split configurations and flexible comfort.
+              </p>
+              <div class="product-price">
+                <span>AED 489</span>
+                <span class="original">AED 579</span>
+                <span class="discount">16% OFF</span>
+              </div>
+              <div class="product-meta">
+                <span class="rating">★★★★★</span>
+                <div class="colour-dots">
+                  <span class="colour-dot dot-ivory"></span>
+                  <span class="colour-dot dot-stone"></span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PRODUCT 08 -->
+          <article class="product-card reveal">
+            <div class="product-image-wrap">
+              <span class="product-badge">Hotel Edit</span>
+              <button class="wishlist" aria-label="Add to wishlist">♡</button>
+              <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=1000&q=85"
+                alt="Crisp white hotel-style bedding in a premium bedroom"
+              >
+              <div class="product-overlay">
+                <a href="#contact" class="btn">View Product</a>
+              </div>
+            </div>
+            <div class="product-info">
+              <span class="product-category">Hotel Collection</span>
+              <h3 class="product-name">Five Star Bedding Set</h3>
+              <p class="product-description">
+                Crisp, polished bedding inspired by exceptional hotel stays.
+              </p>
+              <div class="product-price">
+                <span>AED 679</span>
+                <span class="original">AED 799</span>
+                <span class="discount">15% OFF</span>
+              </div>
+              <div class="product-meta">
+                <span class="rating">★★★★★</span>
+                <div class="colour-dots">
+                  <span class="colour-dot dot-ivory"></span>
+                  <span class="colour-dot dot-charcoal"></span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PRODUCT 09 -->
+          <article class="product-card reveal">
+            <div class="product-image-wrap">
+              <button class="wishlist" aria-label="Add to wishlist">♡</button>
+              <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1000&q=85"
+                alt="Neutral wrap around bedskirt styled in a luxury bedroom"
+              >
+              <div class="product-overlay">
+                <a href="#contact" class="btn">View Product</a>
+              </div>
+            </div>
+            <div class="product-info">
+              <span class="product-category">Wrap Around Bedskirts</span>
+              <h3 class="product-name">Wrap Around Bedskirt</h3>
+              <p class="product-description">
+                Tailored elegance designed to create a seamless silhouette.
+              </p>
+              <div class="product-price">
+                <span>AED 289</span>
+                <span class="original">AED 349</span>
+                <span class="discount">17% OFF</span>
+              </div>
+              <div class="product-meta">
+                <span class="rating">★★★★★</span>
+                <div class="colour-dots">
+                  <span class="colour-dot dot-ivory"></span>
+                  <span class="colour-dot dot-sand"></span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PRODUCT 10 -->
+          <article class="product-card reveal">
+            <div class="product-image-wrap">
+              <span class="product-badge">Specialty</span>
+              <button class="wishlist" aria-label="Add to wishlist">♡</button>
+              <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1000&q=85"
+                alt="Elegant bedroom with specialty split head bedding"
+              >
+              <div class="product-overlay">
+                <a href="#contact" class="btn">View Product</a>
+              </div>
+            </div>
+            <div class="product-info">
+              <span class="product-category">Split Head Sheet Sets</span>
+              <h3 class="product-name">Split Head Signature Set</h3>
+              <p class="product-description">
+                A precision fit for split head configurations with refined styling.
+              </p>
+              <div class="product-price">
+                <span>AED 519</span>
+                <span class="original">AED 619</span>
+                <span class="discount">16% OFF</span>
+              </div>
+              <div class="product-meta">
+                <span class="rating">★★★★★</span>
+                <div class="colour-dots">
+                  <span class="colour-dot dot-ivory"></span>
+                  <span class="colour-dot dot-sand"></span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PRODUCT 11 -->
+          <article class="product-card reveal">
+            <div class="product-image-wrap">
+              <button class="wishlist" aria-label="Add to wishlist">♡</button>
+              <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1615874694520-474822394e73?auto=format&fit=crop&w=1000&q=85"
+                alt="Elegant boat sheet set styled on a luxury bedroom"
+              >
+              <div class="product-overlay">
+                <a href="#contact" class="btn">View Product</a>
+              </div>
+            </div>
+            <div class="product-info">
+              <span class="product-category">Boat Sheet Sets</span>
+              <h3 class="product-name">Boat Fit Sheet Set</h3>
+              <p class="product-description">
+                A graceful specialty fit designed around distinctive bed shapes.
+              </p>
+              <div class="product-price">
+                <span>AED 539</span>
+                <span class="original">AED 649</span>
+                <span class="discount">17% OFF</span>
+              </div>
+              <div class="product-meta">
+                <span class="rating">★★★★★</span>
+                <div class="colour-dots">
+                  <span class="colour-dot dot-ivory"></span>
+                  <span class="colour-dot dot-stone"></span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PRODUCT 12 -->
+          <article class="product-card reveal">
+            <div class="product-image-wrap">
+              <span class="product-badge">New</span>
+              <button class="wishlist" aria-label="Add to wishlist">♡</button>
+              <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=85"
+                alt="Beautiful cot bed sheet set in a refined neutral bedroom"
+              >
+              <div class="product-overlay">
+                <a href="#contact" class="btn">View Product</a>
+              </div>
+            </div>
+            <div class="product-info">
+              <span class="product-category">Cot Bed Sheet Sets</span>
+              <h3 class="product-name">Cot Luxe Sheet Set</h3>
+              <p class="product-description">
+                Beautifully proportioned bedding for smaller sleeping spaces.
+              </p>
+              <div class="product-price">
+                <span>AED 199</span>
+                <span class="original">AED 239</span>
+                <span class="discount">17% OFF</span>
+              </div>
+              <div class="product-meta">
+                <span class="rating">★★★★★</span>
+                <div class="colour-dots">
+                  <span class="colour-dot dot-ivory"></span>
+                  <span class="colour-dot dot-rose"></span>
+                  <span class="colour-dot dot-sand"></span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         BRAND STORY
+         ===================================================== -->
+    <section class="story-section">
+      <div class="container">
+        <div class="story-grid reveal">
+
+          <div class="story-image" role="img" aria-label="Luxury bedroom with refined neutral bedding"></div>
+
+          <div class="story-copy">
+            <div>
+              <span class="eyebrow">THE KANAV PHILOSOPHY</span>
+              <h2>Comfort, Refined.</h2>
+              <p>
+                KANAV Luxe was created with a simple belief: exceptional sleep
+                should feel effortless. We bring together thoughtful design,
+                refined materials, and timeless aesthetics to create bedding
+                that makes every night feel special.
+              </p>
+              <a href="#about" class="btn">Discover Our Story</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         HOTEL EXPERIENCE
+         ===================================================== -->
+    <section class="hotel-section">
+      <div class="hotel-bg"></div>
+
+      <div class="hotel-content">
+        <div class="hotel-copy reveal">
+          <span class="eyebrow">THE HOTEL EDIT</span>
+          <h2>Bring the Hotel Experience Home</h2>
+          <p>
+            From crisp sheets to beautifully layered bedding, KANAV Luxe brings
+            the feeling of a five-star stay into your everyday space.
+          </p>
+          <a href="#shop" class="btn btn-light">Explore Hotel Collection</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SPECIALTY BEDDING
+         ===================================================== -->
+    <section class="specialty-section" id="specialty">
+      <div class="container">
+
+        <div class="specialty-layout">
+
+          <div class="specialty-intro reveal">
+            <span class="eyebrow">PRECISION FIT</span>
+            <h2>Made to Fit the Way You Live</h2>
+            <p>
+              Beautiful bedding should work with your bed, not against it.
+              KANAV Luxe offers specialty solutions for distinctive bed
+              configurations and considered spaces.
+            </p>
+            <a href="#contact" class="btn">Enquire About Specialty Bedding</a>
+          </div>
+
+          <div class="specialty-list">
+
+            <article class="specialty-item reveal">
+              <span class="specialty-number">01</span>
+              <div>
+                <h3>Split Sheet Sets</h3>
+                <p>
+                  Designed for split configurations where independent sleeping
+                  surfaces deserve a beautifully tailored finish.
+                </p>
+              </div>
+              <div class="bed-diagram split" aria-hidden="true"></div>
+            </article>
+
+            <article class="specialty-item reveal">
+              <span class="specialty-number">02</span>
+              <div>
+                <h3>Split Head Sheet Sets</h3>
+                <p>
+                  A considered solution for beds with independently adjustable
+                  head sections and distinctive proportions.
+                </p>
+              </div>
+              <div class="bed-diagram split" aria-hidden="true"></div>
+            </article>
+
+            <article class="specialty-item reveal">
+              <span class="specialty-number">03</span>
+              <div>
+                <h3>Boat Sheet Sets</h3>
+                <p>
+                  Specialty bedding shaped around distinctive bed silhouettes
+                  where a conventional fit is not enough.
+                </p>
+              </div>
+              <div class="bed-diagram boat" aria-hidden="true"></div>
+            </article>
+
+            <article class="specialty-item reveal">
+              <span class="specialty-number">04</span>
+              <div>
+                <h3>Wrap Around Bedskirts</h3>
+                <p>
+                  A tailored wrap solution for creating a clean, finished
+                  silhouette around the entire bed.
+                </p>
+              </div>
+              <div class="bed-diagram wrap" aria-hidden="true"></div>
+            </article>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         BEDROOM INSPIRATION
+         ===================================================== -->
+    <section class="inspiration-section">
+      <div class="container">
+
+        <div class="section-header-row reveal">
+          <div class="section-heading">
+            <span class="eyebrow">THE JOURNAL OF HOME</span>
+            <h2>Create Your Perfect Bedroom</h2>
+            <p>
+              A visual edit of serene spaces, modern interiors, layered textures,
+              and hotel-inspired bedrooms.
+            </p>
+          </div>
+
+          <a href="#journal" class="text-link">View the Journal</a>
+        </div>
+
+        <div class="inspiration-grid">
+
+          <a href="#journal" class="inspiration-item reveal">
+            <img
+              src="https://images.unsplash.com/photo-1617104678098-de229db51175?auto=format&fit=crop&w=1400&q=85"
+              alt="Luxury neutral bedroom interior"
+            >
+            <span class="inspiration-caption">Quiet Luxury</span>
+          </a>
+
+          <a href="#journal" class="inspiration-item reveal">
+            <img
+              src="https://images.unsplash.com/photo-1615874959474-d609969a20ed?auto=format&fit=crop&w=1100&q=85"
+              alt="Minimalist bedroom with neutral bedding"
+            >
+            <span class="inspiration-caption">Minimal Living</span>
+          </a>
+
+          <a href="#journal" class="inspiration-item reveal">
+            <img
+              src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1100&q=85"
+              alt="Modern sophisticated bedroom interior"
+            >
+            <span class="inspiration-caption">Modern Retreats</span>
+          </a>
+
+          <a href="#journal" class="inspiration-item reveal">
+            <img
+              src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1500&q=85"
+              alt="Layered neutral bedding in an elegant bedroom"
+            >
+            <span class="inspiration-caption">Layered Bedding</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         B2B HOSPITALITY
+         ===================================================== -->
+    <section class="business-section" id="contact">
+      <div class="container">
+
+        <div class="business-grid">
+
+          <div class="business-copy reveal">
+            <span class="eyebrow">KANAV FOR BUSINESS</span>
+            <h2>Luxury Bedding for Hospitality</h2>
+            <p>
+              KANAV Luxe works with hospitality and property professionals
+              looking for dependable premium bedding solutions.
+            </p>
+
+            <div class="business-list" aria-label="Business sectors">
+              <span class="business-tag">Hotels</span>
+              <span class="business-tag">Serviced Apartments</span>
+              <span class="business-tag">Property Managers</span>
+              <span class="business-tag">Interior Designers</span>
+              <span class="business-tag">Airbnb Hosts</span>
+              <span class="business-tag">Hospitality Businesses</span>
+            </div>
+
+            <a href="#business-form" class="btn btn-light">Business Enquiries</a>
+          </div>
+
+          <form class="enquiry-form reveal" id="business-form" action="#" method="post">
+            <h3>Start a Conversation</h3>
+            <p class="form-note">
+              Enquiry form is visual only. Connect to your preferred form service later.
+            </p>
+
+            <div class="form-fields">
+              <input class="form-field" type="text" name="name" placeholder="Full Name" aria-label="Full Name">
+              <input class="form-field" type="text" name="company" placeholder="Company Name" aria-label="Company Name">
+              <input class="form-field" type="email" name="email" placeholder="Email Address" aria-label="Email Address">
+              <input class="form-field" type="tel" name="phone" placeholder="Phone Number" aria-label="Phone Number">
+              <textarea class="form-field" name="message" placeholder="Tell us about your requirements" aria-label="Requirements"></textarea>
+            </div>
+
+            <button class="btn btn-light" type="submit">Send Enquiry</button>
+          </form>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         ABOUT
+         ===================================================== -->
+    <section class="about-section" id="about">
+      <div class="container">
+
+        <div class="about-header reveal">
+          <span class="eyebrow">THE HOUSE OF KANAV</span>
+          <h2>Where Comfort Meets Craft.</h2>
+          <p>
+            KANAV Luxe exists to bring sophisticated comfort into everyday
+            living. Our vision is to create refined bedroom essentials that
+            feel at home in a five-star suite, a modern Dubai apartment, or
+            any space where quality and calm matter.
+          </p>
+        </div>
+
+        <div class="leadership-grid">
+
+          <article class="leader reveal">
+            <span class="leader-number">01</span>
+            <h3 class="leader-name">Naveen Dwivedi</h3>
+            <p class="leader-role">Managing Director</p>
+            <div class="leader-line"></div>
+          </article>
+
+          <article class="leader reveal">
+            <span class="leader-number">02</span>
+            <h3 class="leader-name">Kapil Pathak</h3>
+            <p class="leader-role">Chief Executive Officer</p>
+            <div class="leader-line"></div>
+          </article>
+
+          <article class="leader reveal">
+            <span class="leader-number">03</span>
+            <h3 class="leader-name">Kartikey Dwivedi</h3>
+            <p class="leader-role">Chief Operating Officer</p>
+            <div class="leader-line"></div>
+          </article>
+
+          <article class="leader reveal">
+            <span class="leader-number">04</span>
+            <h3 class="leader-name">Mayank Joshi</h3>
+            <p class="leader-role">Chief Technology Officer</p>
+            <div class="leader-line"></div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         JOURNAL
+         ===================================================== -->
+    <section class="journal-section" id="journal">
+      <div class="container">
+
+        <div class="section-header-row reveal">
+          <div class="section-heading">
+            <span class="eyebrow">KANAV JOURNAL</span>
+            <h2>Ideas for Beautiful Living</h2>
+            <p>
+              Considered guides to bedding, interiors, comfort, and creating
+              a bedroom that feels uniquely yours.
+            </p>
+          </div>
+
+          <a href="#journal" class="text-link">Explore Journal</a>
+        </div>
+
+        <div class="journal-grid">
+
+          <article class="journal-card reveal">
+            <div class="journal-image-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1615874959474-d609969a20ed?auto=format&fit=crop&w=1200&q=85"
+                alt="Hotel-style bedroom with neutral bedding"
+              >
+            </div>
+            <div class="journal-content">
+              <span class="journal-date">Bedroom Design / 06 Min Read</span>
+              <h3 class="journal-title">How to Create a Hotel-Style Bedroom at Home</h3>
+              <a href="#journal" class="journal-link">Read Article</a>
+            </div>
+          </article>
+
+          <article class="journal-card reveal">
+            <div class="journal-image-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=1200&q=85"
+                alt="Beautifully made bed in a sophisticated room"
+              >
+            </div>
+            <div class="journal-content">
+              <span class="journal-date">Bedding Guide / 05 Min Read</span>
+              <h3 class="journal-title">How to Choose the Right Bedding Size</h3>
+              <a href="#journal" class="journal-link">Read Article</a>
+            </div>
+          </article>
+
+          <article class="journal-card reveal">
+            <div class="journal-image-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1600369671236-e74521d4b8b8?auto=format&fit=crop&w=1200&q=85"
+                alt="Soft luxury duvet layered on a bed"
+              >
+            </div>
+            <div class="journal-content">
+              <span class="journal-date">Comfort / 04 Min Read</span>
+              <h3 class="journal-title">How to Choose the Perfect Duvet</h3>
+              <a href="#journal" class="journal-link">Read Article</a>
+            </div>
+          </article>
+
+          <article class="journal-card reveal">
+            <div class="journal-image-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1200&q=85"
+                alt="Layered pillows and bedding styled on a luxury bed"
+              >
+            </div>
+            <div class="journal-content">
+              <span class="journal-date">Styling / 07 Min Read</span>
+              <h3 class="journal-title">How to Layer Your Bed Like a Luxury Hotel</h3>
+              <a href="#journal" class="journal-link">Read Article</a>
+            </div>
+          </article>
+
+          <article class="journal-card reveal">
+            <div class="journal-image-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1617104678098-de229db51175?auto=format&fit=crop&w=1200&q=85"
+                alt="Elegant neutral bedding and bedroom details"
+              >
+            </div>
+            <div class="journal-content">
+              <span class="journal-date">Care Guide / 05 Min Read</span>
+              <h3 class="journal-title">How to Care for Premium Bedding</h3>
+              <a href="#journal" class="journal-link">Read Article</a>
+            </div>
+          </article>
+
+          <article class="journal-card reveal">
+            <div class="journal-image-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85"
+                alt="Warm neutral bedroom suited to a modern UAE home"
+              >
+            </div>
+            <div class="journal-content">
+              <span class="journal-date">UAE Living / 06 Min Read</span>
+              <h3 class="journal-title">Best Bedding Materials for Warm Climates</h3>
+              <a href="#journal" class="journal-link">Read Article</a>
+            </div>
+          </article>
+
+          <article class="journal-card reveal">
+            <div class="journal-image-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85"
+                alt="Contemporary luxury bedroom inspired by Dubai interiors"
+              >
+            </div>
+            <div class="journal-content">
+              <span class="journal-date">UAE Design / 08 Min Read</span>
+              <h3 class="journal-title">Bedroom Design Trends in the UAE</h3>
+              <a href="#journal" class="journal-link">Read Article</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         TESTIMONIALS
+         ===================================================== -->
+    <section class="testimonials-section">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <span class="eyebrow">THE KANAV EXPERIENCE</span>
+          <h2>Quietly Exceptional.</h2>
+          <p>
+            Placeholder testimonials for the final storefront. Replace these
+            with verified customer reviews before launch.
+          </p>
+        </div>
+
+        <div class="testimonial-track">
+
+          <article class="testimonial reveal">
+            <span class="quote-mark">“</span>
+            <p>
+              Placeholder testimonial describing the feel, finish, and overall
+              experience of KANAV Luxe bedding.
+            </p>
+            <small>Placeholder Customer</small>
+            <span class="placeholder-label">Sample testimonial</span>
+          </article>
+
+          <article class="testimonial reveal">
+            <span class="quote-mark">“</span>
+            <p>
+              Placeholder testimonial highlighting the sophisticated look and
+              comfort of a beautifully dressed KANAV Luxe bed.
+            </p>
+            <small>Placeholder Customer</small>
+            <span class="placeholder-label">Sample testimonial</span>
+          </article>
+
+          <article class="testimonial reveal">
+            <span class="quote-mark">“</span>
+            <p>
+              Placeholder testimonial about creating a calm, hotel-inspired
+              bedroom with refined bedding essentials.
+            </p>
+            <small>Placeholder Customer</small>
+            <span class="placeholder-label">Sample testimonial</span>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         NEWSLETTER
+         ===================================================== -->
+    <section class="newsletter-section">
+      <div class="container">
+        <div class="newsletter-inner reveal">
+          <span class="eyebrow">THE KANAV LIST</span>
+          <h2>Make Room for Better Sleep</h2>
+          <p>
+            Join the KANAV Luxe community for new collections, bedroom
+            inspiration, and exclusive offers.
+          </p>
+
+          <form class="newsletter-form" action="#" method="post">
+            <input
+              class="newsletter-input"
+              type="email"
+              name="email"
+              placeholder="Your email address"
+              aria-label="Your email address"
+            >
+            <button class="btn" type="submit">Join Us</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =======================================================
+       FOOTER
+       ======================================================= -->
+  <footer class="site-footer">
+
+    <div class="container">
+
+      <div class="footer-top">
+
+        <div class="footer-brand">
+          <a href="#home" class="brand">
+            KANAV Luxe
+            <span>BEDDING &amp; HOME COMFORT</span>
+          </a>
+          <p>Luxury bedding for beautiful living.</p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Explore</h3>
+          <nav class="footer-links" aria-label="Footer shop navigation">
+            <a href="#shop">Shop</a>
+            <a href="#collections">Collections</a>
+            <a href="#about">About</a>
+            <a href="#journal">Journal</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Information</h3>
+          <nav class="footer-links" aria-label="Footer information navigation">
+            <a href="#contact">FAQ</a>
+            <a href="#contact">Shipping &amp; Returns</a>
+            <a href="#contact">Privacy Policy</a>
+            <a href="#contact">Terms &amp; Conditions</a>
+          </nav>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Customer Support</h3>
+          <div class="footer-contact">
+            <span>[EMAIL TO BE ADDED]</span>
+            <span>[PHONE TO BE ADDED]</span>
+            <span>[WHATSAPP TO BE ADDED]</span>
+          </div>
+
+          <h3 class="footer-heading" style="margin-top: 30px;">Follow KANAV</h3>
+          <div class="footer-socials">
+            <a class="social" href="#contact" aria-label="Instagram">Instagram</a>
+            <a class="social" href="#contact" aria-label="Facebook">Facebook</a>
+            <a class="social" href="#contact" aria-label="TikTok">TikTok</a>
+            <a class="social" href="#contact" aria-label="Pinterest">Pinterest</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© KANAV Luxe. All rights reserved.</span>
+        <span>Dubai, United Arab Emirates</span>
+      </div>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
